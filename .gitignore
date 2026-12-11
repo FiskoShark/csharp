@@ -4,3 +4,6 @@
 *.user
 *.suo
 *.log
+
+**/appsettings.Local.json
+**/appsettings.Development.json
