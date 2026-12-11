@@ -2,6 +2,9 @@
 using EFcore02.Data;
 using Microsoft.EntityFrameworkCore;
 
+using EFcore02.Services;
+using EFcore02.Models;
+
 namespace EFcore02
 {
     internal class Program
@@ -51,6 +54,25 @@ namespace EFcore02
                 bool created = statisticsDb.Database.EnsureCreated();
                 Console.WriteLine($"PostgreSQL: {(created ? "БД створена" : "БД вже існує")}");
             }
+
+            var storeService = new StoreService(
+                new StoreDbContext(storeOptions),
+                new LogDbContext(logOptions)
+            );
+
+            var product = new Product
+            {
+                Name = "Test Product",
+                Price = 100
+            };
+
+            storeService.AddProduct(product);
+
+            Console.WriteLine($"Товар додано! ID: {product.Id}");
+
+
+
+
 
         }
     }
