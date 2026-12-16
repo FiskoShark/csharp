@@ -7,3 +7,8 @@
 
 **/appsettings.Local.json
 **/appsettings.Development.json
+
+# Local environment variables
+.env
+.env.*
+!.env.example
